@@ -1,6 +1,6 @@
 # Wolf Trace UI - Bureau Interface
 
-**Next.js 15 frontend for WolfTrace campus intelligence platform**
+**Next.js 16 frontend for WolfTrace campus intelligence platform**
 
 Noir-themed investigative interface built for Hack NCState 2026 (Siren's Call track).
 
@@ -9,7 +9,7 @@ Noir-themed investigative interface built for Hack NCState 2026 (Siren's Call tr
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ or Bun
+- Node.js 20.9+ (required by the installed Next.js 16 release)
 - Backend API running at http://localhost:8000
 
 ### Installation
@@ -251,29 +251,24 @@ const nextConfig = {
 
 ### Run Tests
 
+For browser tests against the running frontend and backend, use `npm run test:e2e`.
+See [Browser E2E testing](docs/TESTING.md) for setup, verified coverage, and known gaps.
+
 ```bash
-# Unit tests
-npm test
+# End-to-end tests (uses installed Google Chrome)
+npm run test:e2e
 
-# Watch mode
-npm test -- --watch
-
-# Coverage
-npm test -- --coverage
+# Type checking
+npx tsc --noEmit --incremental false
 ```
 
 ### Test Structure
 
 ```
-__tests__/
-├── components/
-│   ├── case-card.test.tsx
-│   └── evidence-panel.test.tsx
-├── pages/
-│   ├── wall.test.tsx
-│   └── caseboard.test.tsx
-└── lib/
-    └── api-client.test.ts
+tests/
+└── e2e/
+    └── bureau.spec.ts
+playwright.config.ts
 ```
 
 ---
@@ -281,7 +276,7 @@ __tests__/
 ## 📦 Dependencies
 
 ### Core
-- **Next.js 15** - React framework (App Router, React 19)
+- **Next.js 16** - React framework (App Router, React 19)
 - **React 19** - UI library
 - **TypeScript** - Type safety
 
@@ -381,6 +376,12 @@ CMD ["npm", "start"]
 ## 🐛 Debugging
 
 ### Common Issues
+
+**Development pages return HTTP 500 with `ENOSPC` or a Turbopack panic**
+
+Free disk space, stop Next.js, remove the generated `.next` directory, and restart
+`npm run dev`. Development filesystem caching is disabled in `next.config.mjs`
+to reduce disk writes; Next.js still needs space for generated page assets.
 
 **1. API Connection Failed**
 ```
