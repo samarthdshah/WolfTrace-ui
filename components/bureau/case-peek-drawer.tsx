@@ -1,7 +1,7 @@
 'use client'
 
-import { X, ExternalLink, Archive, FileText, Image, Video } from 'lucide-react'
-import type { Case } from '@/lib/types'
+import { X, ExternalLink, Archive, FileText, Image, Video, Mic } from 'lucide-react'
+import type { Case, EvidenceType } from '@/lib/types'
 import { useWolfTrace } from '@/lib/store'
 import { formatDistanceToNow } from 'date-fns'
 
@@ -11,7 +11,7 @@ interface CasePeekDrawerProps {
   onOpenCase: (id: string) => void
 }
 
-const typeIcons = { text: FileText, image: Image, video: Video }
+const typeIcons: Record<EvidenceType, typeof FileText> = { text: FileText, image: Image, video: Video, audio: Mic }
 
 export function CasePeekDrawer({ caseData, onClose, onOpenCase }: CasePeekDrawerProps) {
   const { evidence } = useWolfTrace()

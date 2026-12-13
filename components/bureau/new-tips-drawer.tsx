@@ -1,10 +1,11 @@
 'use client'
 
-import { X, FileText, Image, Video, MapPin, Clock, ExternalLink, Paperclip } from 'lucide-react'
+import { X, FileText, Image, Video, Mic, MapPin, Clock, ExternalLink, Paperclip } from 'lucide-react'
+import type { EvidenceType } from '@/lib/types'
 import { useWolfTrace } from '@/lib/store'
 import { formatDistanceToNow } from 'date-fns'
 
-const typeIcons = { text: FileText, image: Image, video: Video }
+const typeIcons: Record<EvidenceType, typeof FileText> = { text: FileText, image: Image, video: Video, audio: Mic }
 
 export function NewTipsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { tips } = useWolfTrace()

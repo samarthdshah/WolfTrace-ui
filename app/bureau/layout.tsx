@@ -38,7 +38,7 @@ export default function BureauLayout({ children }: { children: React.ReactNode }
   }
 
   return (
-    <WolfTraceProvider>
+    <WolfTraceProvider initialSession={auth}>
       <div className="flex h-screen overflow-hidden bg-background">
         <BureauSidebar badgeId={auth.badgeId} role={auth.role} />
         <div className="flex-1 overflow-hidden">
