@@ -94,12 +94,9 @@ export function StoryPanel({ caseData, evidence }: { caseData: Case; evidence: E
     async function loadStory() {
       setLoadingStory(true)
       try {
-        const response = await fetch(`${shadowBureauAPI.baseUrl}/api/cases/${caseData.id}/story`)
-        if (response.ok) {
-          const story = await response.json()
-          setCaseStory(story)
-          setStoryStale(false)
-        }
+        const story = await shadowBureauAPI.getCaseStory(caseData.id)
+        setCaseStory(story)
+        setStoryStale(false)
       } catch (error) {
         console.error('Failed to load case story:', error)
       } finally {

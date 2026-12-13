@@ -9,11 +9,14 @@ import { shadowBureauAPI, ShadowBureauWebSocket, mapBackendCase, mapBackendEvide
 // Feature flag: Set to true to use backend, false to use mock data
 const USE_BACKEND = process.env.NEXT_PUBLIC_USE_BACKEND === 'true'
 
-export function WolfTraceProvider({ children }: { children: ReactNode }) {
+export function WolfTraceProvider({ children, initialSession }: {
+  children: ReactNode
+  initialSession?: { badgeId: string; role: UserRole }
+}) {
   const [state, setState] = useState<WolfTraceState>({
-    isAuthenticated: false,
-    userRole: 'Detective',
-    badgeId: '',
+    isAuthenticated: Boolean(initialSession),
+    userRole: initialSession?.role || 'Detective',
+    badgeId: initialSession?.badgeId || '',
     cases: USE_BACKEND ? [] : mockCases,
     caseConnections: USE_BACKEND ? [] : mockCaseConnections,
     evidence: USE_BACKEND ? [] : mockEvidence,

@@ -76,6 +76,12 @@ export interface Tip {
 
 export interface InferenceResult {
   evidence_id: string
+  summary?: {
+    total_connections: number
+    avg_confidence: number
+    strongest_connection: string | null
+    connection_types: Record<string, number>
+  }
   inferences: Array<{
     type: string
     target_id: string
